@@ -1,0 +1,112 @@
+{
+  "n_lines": 120,
+  "conditions": [
+    "clean",
+    "lowres",
+    "blur",
+    "noise",
+    "skew",
+    "jpeg",
+    "photo"
+  ],
+  "CER_by_condition": {
+    "raw": {
+      "clean": 0.107,
+      "lowres": 0.084,
+      "blur": 0.092,
+      "noise": 0.106,
+      "skew": 0.209,
+      "jpeg": 0.082,
+      "photo": 0.439
+    },
+    "preprocessed": {
+      "clean": 0.117,
+      "lowres": 0.184,
+      "blur": 0.151,
+      "noise": 0.16,
+      "skew": 0.111,
+      "jpeg": 0.114,
+      "photo": 0.16
+    },
+    "adaptive": {
+      "clean": 0.073,
+      "lowres": 0.086,
+      "blur": 0.076,
+      "noise": 0.054,
+      "skew": 0.073,
+      "jpeg": 0.063,
+      "photo": 0.134
+    }
+  },
+  "WER_by_condition": {
+    "raw": {
+      "clean": 0.244,
+      "lowres": 0.235,
+      "blur": 0.22,
+      "noise": 0.246,
+      "skew": 0.378,
+      "jpeg": 0.24,
+      "photo": 0.635
+    },
+    "preprocessed": {
+      "clean": 0.303,
+      "lowres": 0.481,
+      "blur": 0.398,
+      "noise": 0.318,
+      "skew": 0.258,
+      "jpeg": 0.26,
+      "photo": 0.34
+    },
+    "adaptive": {
+      "clean": 0.228,
+      "lowres": 0.238,
+      "blur": 0.226,
+      "noise": 0.204,
+      "skew": 0.232,
+      "jpeg": 0.205,
+      "photo": 0.331
+    }
+  },
+  "CER_by_register_raw": {
+    "msa": 0.115,
+    "derja": 0.126,
+    "admin": 0.046,
+    "diacritics": 0.353
+  },
+  "CER_by_register_clean": {
+    "msa": 0.07,
+    "derja": 0.038,
+    "admin": 0.002,
+    "diacritics": 0.316
+  },
+  "diacritics_clean_CER_with_vs_without_tashkeel": {
+    "with": 0.316,
+    "without": 0.219
+  },
+  "CER_by_font_raw": {
+    "sans": 0.099,
+    "serif": 0.222,
+    "sans-bold": 0.158
+  },
+  "word_error_flagging": {
+    "n_words": 3331,
+    "error_rate": 0.26,
+    "AUROC_low_confidence_flags_errors": 0.909,
+    "conf<40": {
+      "flagged_share": 0.125,
+      "precision": 0.889,
+      "recall": 0.427
+    },
+    "conf<60": {
+      "flagged_share": 0.219,
+      "precision": 0.841,
+      "recall": 0.711
+    },
+    "conf<80": {
+      "flagged_share": 0.291,
+      "precision": 0.75,
+      "recall": 0.84
+    }
+  },
+  "runtime_s": 223
+}
