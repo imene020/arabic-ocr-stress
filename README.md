@@ -11,7 +11,7 @@ Arabic OCR is usually reported on clean printed pages. Documents people actually
 - **Methods**: raw Tesseract; a classical preprocessing chain (×2 upscaling, background flattening, median denoising, Otsu binarisation, projection-profile deskew); and an **adaptive** choice that runs both and keeps the output Tesseract is more confident about (no ground truth used).
 - **Metrics**: character and word error rates (CER/WER) after Unicode normalisation (tatweel removed, Arabic-Indic digits unified), CER with and without diacritics, and how well Tesseract's word confidence flags its own errors (AUROC, precision/recall).
 
-## Results (`python run_all.py`, ~4 min on CPU, 120 lines × 7 conditions)
+## Results (120 lines × 7 conditions)
 
 **Character error rate by condition**
 
@@ -32,7 +32,7 @@ Arabic OCR is usually reported on clean printed pages. Documents people actually
 
 ![CER by condition](results/cer.png)
 
-**Take-aways**
+**What the results show**
 1. Phone photos are the real problem (CER 0.44 raw). Preprocessing cuts that by two-thirds, **but hurts clean and low-resolution images**, so applying it everywhere is a mistake.
 2. Letting the engine's own confidence choose between the two outputs beats both on 6 of 7 conditions, with no labels.
 3. Diacritised text is far harder than undiacritised text, and the font matters as much as the capture conditions.
@@ -43,10 +43,13 @@ Arabic OCR is usually reported on clean printed pages. Documents people actually
 - Synthetic printed lines: no handwriting, no multi-column layout, no mixed Arabic/French lines (common in Tunisian documents).
 - Next: compare a neural OCR (e.g. TrOCR-style or Qari-OCR models) on the same bench, add Maghrebi fonts and handwritten samples, and test LLM post-correction only on low-confidence words.
 
-## Run
+## Reproducing the results
+
 ```bash
 sudo apt install tesseract-ocr tesseract-ocr-ara
-pip install -e .
-pytest -q          # 6 tests
-python run_all.py  # writes results/
+pip install -e . pytest
+pytest -q
+python run_all.py
 ```
+
+`run_all.py` takes about 4 minutes on a CPU and writes the tables and figure to `results/`.
